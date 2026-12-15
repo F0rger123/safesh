@@ -1,14 +1,14 @@
 <p align="center">
-  <img src="assets/banner.svg" alt="safesh: warm PowerShell for Claude Code" width="100%">
+  <img src="assets/hero.webp" alt="safesh: the same five lookups run in two PowerShell windows. Without safesh each waits for a new PowerShell, 2,057 ms and five replies. With safesh three shells are already open and all five answers come back in one reply in 62 ms." width="100%">
 </p>
 
 <p align="center">
-  <img alt="License: MIT" src="https://img.shields.io/badge/license-MIT-3DDC97?style=flat-square&labelColor=0B1020">
-  <img alt="Zero dependencies" src="https://img.shields.io/badge/dependencies-0-3DDC97?style=flat-square&labelColor=0B1020">
-  <img alt="Node 18+" src="https://img.shields.io/badge/node-18%2B-FFB547?style=flat-square&labelColor=0B1020">
-  <img alt="Windows" src="https://img.shields.io/badge/Windows-PowerShell%205.1%20%2F%207-7CF0C5?style=flat-square&labelColor=0B1020">
-  <img alt="MCP server" src="https://img.shields.io/badge/MCP-server-9AA8CC?style=flat-square&labelColor=0B1020">
-  <img alt="Tests" src="https://img.shields.io/badge/smoke%20tests-18%2F18-3DDC97?style=flat-square&labelColor=0B1020">
+  <img alt="License: MIT" src="https://img.shields.io/badge/license-MIT-FF7A1A?style=flat-square&labelColor=012456">
+  <img alt="Zero dependencies" src="https://img.shields.io/badge/dependencies-0-FF7A1A?style=flat-square&labelColor=012456">
+  <img alt="Node 18+" src="https://img.shields.io/badge/node-18%2B-7FB2FF?style=flat-square&labelColor=012456">
+  <img alt="Windows" src="https://img.shields.io/badge/Windows-PowerShell%205.1%20%2F%207-FFB36B?style=flat-square&labelColor=012456">
+  <img alt="MCP server" src="https://img.shields.io/badge/MCP-server-A9B8D6?style=flat-square&labelColor=012456">
+  <img alt="Tests" src="https://img.shields.io/badge/smoke%20tests-18%2F18-FF7A1A?style=flat-square&labelColor=012456">
 </p>
 
 <p align="center"><b>Claude Code on Windows starts a brand-new PowerShell for every command.<br>safesh keeps a few already open, so commands start in milliseconds and several can run in one go.</b></p>
@@ -20,7 +20,7 @@
 
 ---
 
-## `01` &nbsp;What it does
+## `PS>` &nbsp;What it does
 
 safesh is a tiny add-on (an "MCP server") for Claude Code. It gives Claude two new tools:
 
@@ -31,25 +31,25 @@ safesh is a tiny add-on (an "MCP server") for Claude Code. It gives Claude two n
 
 Everything Claude gets back is tidied first: colour codes and trailing spaces removed, blank runs squeezed, and very long output trimmed to the start and the end.
 
-## `02` &nbsp;How it makes Claude faster
+## `PS>` &nbsp;How it makes Claude faster
 
 <p align="center"><img src="assets/benchmark.svg" alt="Benchmark chart" width="88%"></p>
 
 ```mermaid
-%%{init: {'theme':'base','themeVariables':{'primaryColor':'#111A33','primaryTextColor':'#E8EEFF','primaryBorderColor':'#3DDC97','lineColor':'#7CF0C5','secondaryColor':'#0B1020','tertiaryColor':'#0B1020','fontFamily':'Segoe UI, sans-serif'}}}%%
+%%{init: {'theme':'base','themeVariables':{'primaryColor':'#012456','primaryTextColor':'#E9EEF7','primaryBorderColor':'#FF7A1A','lineColor':'#FFB36B','secondaryColor':'#0B2F66','tertiaryColor':'#0A0F1A','fontFamily':'Segoe UI, sans-serif'}}}%%
 flowchart LR
     A["Claude wants to check<br/>5 things on your PC"] --> B{"Which way?"}
     B -->|"Old way"| C["Open PowerShell,<br/>run, close.<br/>Repeat 5 times"]
     C --> D["5 separate replies<br/>about 2 seconds"]
     B -->|"safesh"| E["Hand all 5 to shells<br/>that are already open"]
     E --> F["1 reply with<br/>every answer<br/>about 0.06 seconds"]
-    style F fill:#0F2A22,stroke:#3DDC97,color:#E8EEFF
-    style D fill:#2A1F0B,stroke:#FFB547,color:#E8EEFF
+    style F fill:#3A1E08,stroke:#FF7A1A,color:#E9EEF7
+    style D fill:#0B2F66,stroke:#7FB2FF,color:#E9EEF7
 ```
 
 The honest part: **Claude's thinking time does not change.** safesh removes the waiting *around* commands. On a task with lots of small checks (searching files, git status, reading configs, running tests) that waiting adds up. On a task that is mostly writing code, you will notice less.
 
-## `03` &nbsp;How it saves tokens
+## `PS>` &nbsp;How it saves tokens
 
 Tokens are the words Claude reads and writes. You pay for them, and every reply Claude reads stays in the chat and gets read again later.
 
@@ -61,12 +61,12 @@ Tokens are the words Claude reads and writes. You pay for them, and every reply 
 
 How much you save depends on the work. Command-heavy sessions save the most; a session that mostly edits files saves little.
 
-## `04` &nbsp;Why it is safe
+## `PS>` &nbsp;Why it is safe
 
 safesh was inspired by [fastsh](https://github.com/QwinkleTee/fastsh), a fast Rust tool with the same idea. When we installed fastsh v1.5.0 on this PC, Windows Defender quarantined it as `Trojan:Win32/Bearfoos.A!ml`. That is a machine-learning guess and may well be a false alarm, but an unsigned `.exe` that nobody here can read is hard to trust. So safesh takes the idea and keeps everything in the open.
 
 ```mermaid
-%%{init: {'theme':'base','themeVariables':{'primaryColor':'#111A33','primaryTextColor':'#E8EEFF','primaryBorderColor':'#3DDC97','lineColor':'#7CF0C5','fontFamily':'Segoe UI, sans-serif'}}}%%
+%%{init: {'theme':'base','themeVariables':{'primaryColor':'#012456','primaryTextColor':'#E9EEF7','primaryBorderColor':'#FF7A1A','lineColor':'#FFB36B','fontFamily':'Segoe UI, sans-serif'}}}%%
 flowchart TD
     A["Claude sends a command"] --> B{"Claude Code asks you<br/>first, as usual"}
     B -->|"You say no"| X["Nothing runs"]
@@ -76,9 +76,9 @@ flowchart TD
     D --> E{"Done within<br/>the time limit?"}
     E -->|"Yes"| F["Tidy answer back to Claude"]
     E -->|"No"| G["Shell and everything it started<br/>are stopped, a fresh one replaces it"]
-    style Y fill:#2A1F0B,stroke:#FFB547,color:#E8EEFF
-    style X fill:#2A1F0B,stroke:#FFB547,color:#E8EEFF
-    style F fill:#0F2A22,stroke:#3DDC97,color:#E8EEFF
+    style Y fill:#0B2F66,stroke:#7FB2FF,color:#E9EEF7
+    style X fill:#0B2F66,stroke:#7FB2FF,color:#E9EEF7
+    style F fill:#3A1E08,stroke:#FF7A1A,color:#E9EEF7
 ```
 
 | | fastsh | safesh |
@@ -94,7 +94,7 @@ flowchart TD
 
 **What safesh is not:** a sandbox. A command it runs has the same rights as you, exactly like Claude's normal PowerShell tool. The never-run list is a seatbelt, not a cage. Claude Code still asks your permission for safesh's tools unless you choose to allow them.
 
-## `05` &nbsp;Install (about a minute)
+## `PS>` &nbsp;Install (about a minute)
 
 You need Windows, [Node.js 18+](https://nodejs.org) and Claude Code.
 
@@ -124,7 +124,7 @@ claude mcp get safesh
 claude mcp remove safesh -s user
 ```
 
-## `06` &nbsp;Settings
+## `PS>` &nbsp;Settings
 
 | Environment variable | Default | Meaning |
 |---|---|---|
@@ -133,13 +133,13 @@ claude mcp remove safesh -s user
 
 Per call, Claude can pass `cwd`, `timeout_ms` (default 60 s, max 10 min) and `max_output_chars` (default 12,000).
 
-## `07` &nbsp;Good to know
+## `PS>` &nbsp;Good to know
 
 - Each command starts in the chat's folder (or the `cwd` it asks for), so one command's `cd` never leaks into the next.
 - Not for interactive programs, live servers or anything waiting for typing. Claude should use its normal tool for those.
 - Variables set with `$env:` inside a command can stay in that shell for later commands. Set them in the same command that needs them.
 
-## `08` &nbsp;Files
+## `PS>` &nbsp;Files
 
 ```
 server.mjs        the whole server, about 300 lines, no dependencies
