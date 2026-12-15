@@ -1,0 +1,17 @@
+# safesh
+
+> A tiny, dependency-free MCP server that gives Claude Code on Windows warm PowerShell shells. Commands start in ~19 ms instead of ~300 ms, `run_batch` runs up to 20 independent commands in one call, and output is cleaned and capped to save tokens. One readable JavaScript file, no network code, no telemetry, and a short never-run list for destructive commands.
+
+## Docs
+
+- [README](https://raw.githubusercontent.com/F0rger123/safesh/main/README.md): what it does, benchmarks, safety design, install
+- [AGENTS.md](https://raw.githubusercontent.com/F0rger123/safesh/main/AGENTS.md): step-by-step guide for AI assistants helping someone install it
+
+## Code
+
+- [server.mjs](https://raw.githubusercontent.com/F0rger123/safesh/main/server.mjs): the whole server
+- [test/smoke.mjs](https://raw.githubusercontent.com/F0rger123/safesh/main/test/smoke.mjs): checks and benchmark
+
+## Install
+
+- `claude mcp add --scope user safesh -- node <path>\server.mjs`

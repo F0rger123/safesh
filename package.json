@@ -1,0 +1,13 @@
+{
+  "name": "safesh",
+  "version": "0.1.0",
+  "description": "Warm PowerShell shells for Claude Code: faster commands, batched lookups, fewer tokens. Zero dependencies.",
+  "type": "module",
+  "main": "server.mjs",
+  "bin": { "safesh": "server.mjs" },
+  "scripts": { "test": "node test/smoke.mjs" },
+  "engines": { "node": ">=18" },
+  "os": ["win32"],
+  "license": "MIT",
+  "keywords": ["mcp", "claude-code", "powershell", "windows"]
+}

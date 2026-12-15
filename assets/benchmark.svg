@@ -1,0 +1,28 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 300" width="900" height="300" role="img" aria-label="Benchmark: one command takes 307 ms in a new PowerShell and 19 ms in safesh. Five commands take 2057 ms one at a time and 62 ms with run_batch.">
+  <style>
+    .mono { font-family: 'JetBrains Mono','Cascadia Code',Consolas,monospace; }
+    .sans { font-family: 'Segoe UI','Inter',system-ui,sans-serif; }
+    .grow { transform-box: fill-box; transform-origin: left; animation: grow 1.2s cubic-bezier(.2,.8,.2,1) both; }
+    @keyframes grow { from { transform: scaleX(0); } }
+  </style>
+  <rect width="900" height="300" rx="16" fill="#0B1020"/>
+  <text x="36" y="48" class="sans" font-size="20" font-weight="600" fill="#E8EEFF">Measured on this Windows 11 PC (median, lower is better)</text>
+
+  <text x="36" y="98" class="sans" font-size="16" fill="#9AA8CC">One command, new PowerShell</text>
+  <rect x="300" y="82" width="420" height="22" rx="6" fill="#FFB547" class="grow"/>
+  <text x="732" y="99" class="mono" font-size="16" fill="#FFB547">307 ms</text>
+
+  <text x="36" y="138" class="sans" font-size="16" fill="#9AA8CC">One command, safesh</text>
+  <rect x="300" y="122" width="26" height="22" rx="6" fill="#3DDC97" class="grow"/>
+  <text x="338" y="139" class="mono" font-size="16" fill="#3DDC97">19 ms  (16× faster)</text>
+
+  <text x="36" y="198" class="sans" font-size="16" fill="#9AA8CC">Five commands, one at a time</text>
+  <rect x="300" y="182" width="420" height="22" rx="6" fill="#FFB547" class="grow"/>
+  <text x="732" y="199" class="mono" font-size="16" fill="#FFB547">2,057 ms</text>
+
+  <text x="36" y="238" class="sans" font-size="16" fill="#9AA8CC">Five commands, run_batch</text>
+  <rect x="300" y="222" width="13" height="22" rx="6" fill="#3DDC97" class="grow"/>
+  <text x="325" y="239" class="mono" font-size="16" fill="#3DDC97">62 ms  (33× faster, 1 call)</text>
+
+  <text x="36" y="280" class="sans" font-size="13" fill="#5E6B91">From test/smoke.mjs. Run it yourself: node test/smoke.mjs</text>
+</svg>
