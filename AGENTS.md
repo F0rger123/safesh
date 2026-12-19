@@ -27,6 +27,13 @@ claude mcp add --scope user safesh -- node "$HOME\Projects\safesh\server.mjs"
 
 For one project only, run the last command inside that project with `--scope project` instead.
 
+If they also use other AI coding tools (Cursor, Codex CLI, Copilot CLI, Antigravity and others), show them the preview first, then run it only after they say yes:
+
+```powershell
+node "$HOME\Projects\safesh\add-to-agents.mjs" --dry-run
+node "$HOME\Projects\safesh\add-to-agents.mjs"
+```
+
 ## 3. Check it worked
 
 ```powershell

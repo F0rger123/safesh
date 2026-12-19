@@ -88,7 +88,7 @@ flowchart TD
 | Downloads at runtime | Can fetch web pages | No network code at all |
 | Telemetry | Says none | None; there is no network code to send it |
 | Touches Claude's own tools | Adds a hook that blocks Claude's built-in Bash/PowerShell | Changes nothing; Claude keeps its normal tools |
-| Edits other apps | Writes to up to 23 AI tools' configs | Only what you add yourself |
+| Edits other apps | Writes configs, rules and blocking hooks for up to 23 AI tools | Adds only an MCP entry, and only if you run `add-to-agents.mjs` (backs up first, `--dry-run` to preview) |
 | Dangerous commands | Runs them | Refuses a short list (format, diskpart, restart, Defender changes, whole-drive delete...) |
 | Runaway commands | Time limit | Time limit, then the whole process tree is stopped |
 
@@ -124,6 +124,20 @@ claude mcp get safesh
 claude mcp remove safesh -s user
 ```
 
+### Other AI tools
+
+One script adds safesh to every other AI coding tool it finds on your PC: Cursor, Codex CLI, Copilot CLI, Antigravity, Devin, Windsurf, Grok, Hermes, OpenCode, Muse, Pi, Oh-My-Pi and Kimi Code. It only touches tools whose folder already exists and saves a `.safesh.bak` copy of each file first.
+
+```powershell
+node "$HOME\Projects\safesh\add-to-agents.mjs" --dry-run
+```
+
+```powershell
+node "$HOME\Projects\safesh\add-to-agents.mjs"
+```
+
+Restart each tool afterwards. To take it back out, run the same script with `--remove`.
+
 ## `PS>` &nbsp;Settings
 
 | Environment variable | Default | Meaning |
@@ -143,8 +157,9 @@ Per call, Claude can pass `cwd`, `timeout_ms` (default 60 s, max 10 min) and `ma
 
 ```
 server.mjs        the whole server, about 300 lines, no dependencies
+add-to-agents.mjs adds or removes safesh in other AI tools' configs
 test/smoke.mjs    18 checks plus the benchmark
-assets/           banner and chart
+assets/           hero image and chart
 AGENTS.md         step-by-step guide for AI assistants
 llms.txt          short summary for AI tools
 ```
