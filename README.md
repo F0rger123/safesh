@@ -11,6 +11,11 @@
   <img alt="Tests" src="https://img.shields.io/badge/smoke%20tests-18%2F18-FF7A1A?style=flat-square&labelColor=012456">
 </p>
 
+<p align="center">
+  <a href="https://github.com/F0rger123/safesh/stargazers"><img src="https://img.shields.io/github/stars/F0rger123/safesh?style=flat-square&labelColor=012456&color=FF7A1A&logo=github&logoColor=white" alt="GitHub stars"></a><br>
+  <sub>⭐ If Claude Code feels faster on Windows, a star helps others find it.</sub>
+</p>
+
 <p align="center"><b>Claude Code on Windows starts a brand-new PowerShell for every command.<br>safesh keeps a few already open, so commands start in milliseconds and several can run in one go.</b></p>
 
 > [!TIP]
